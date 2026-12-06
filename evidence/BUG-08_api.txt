@@ -1,0 +1,28 @@
+Live browser test evidence - 2026-12-05
+Environment: automationintesting.online, Windows, Chrome/Chromium browser session
+Temporary room created: 8482 (Single, price 137, accessible false)
+
+Admin create/list check: 2026-12-05 18:38:17 IST
+GET https://automationintesting.online/api/room
+HTTP 200
+Matching response item:
+{"accessible":false,"description":"Please enter a description for this room","features":[],"image":"https://www.mwtestconsultancy.co.uk/img/room1.jpg","roomName":"8482","roomPrice":137,"roomid":5,"type":"Single"}
+
+Public page check after Ctrl+F5: 2026-12-05 18:38:17 IST
+Displayed room-card prices: £100, £150, £225 per night
+Room 8482 / £137 displayed: no
+
+Recheck after two-minute wait and another Ctrl+F5: 2026-12-05 18:40:37 IST
+GET /api/room: HTTP 200; room 8482 and price 137 still present
+Public room-card prices: £100, £150, £225 per night
+Room 8482 / £137 displayed: no
+
+Cleanup: 2026-12-05 18:41:10 IST
+Deleted only room 8482 through admin. Confirmed absent from admin list and GET /api/room (HTTP 200).
+
+Screenshots:
+- room-8482-admin.png
+- room-8482-public-after-2min.png
+- room-8482-cleanup.png
+
+Scope note: This is a focused integration check, not one of the required 45-60 minute exploratory sessions.
